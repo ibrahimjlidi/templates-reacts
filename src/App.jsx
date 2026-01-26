@@ -11,11 +11,6 @@ import {
     HomeServeHubLanding, 
     CleanlyLanding,
     AcademyLanding,
-    SmartBabyCareAdmin,
-    SafouaAcademyAdmin,
-    GreenLifeAdmin,
-    HomeServeHubAdmin,
-    CleanlyAdmin
 } from './LandingPages'; 
 import { 
     SmartBabyCareLogin,
@@ -33,6 +28,14 @@ import {
     CleanlyRegister,
     AcademyRegister
 } from './RegisterPages';
+import {
+  SmartBabyCareAdminDashboard,
+  SafouaAcademyAdminDashboard,
+  GreenLifeAdminDashboard,
+  HomeServeHubAdminDashboard,
+  CleanlyAdminDashboard,
+  AcademyAdminDashboard
+} from './AdminDashboard';
 
 function App() {
   return (
@@ -61,11 +64,24 @@ function App() {
       <AcademyLanding />
     
       <h1 className="text-4xl font-bold text-center py-10 bg-gray-900 text-white border-b-4 border-gray-700 mt-12">Tableaux de bord Admin</h1>
-      <SmartBabyCareAdmin />
-      <SafouaAcademyAdmin />
-      <GreenLifeAdmin />
-      <HomeServeHubAdmin />
-      <CleanlyAdmin />
+      
+      <h2 className="text-2xl font-bold text-center py-6 bg-pink-50 border-b-2 border-pink-200">SmartBabyCare Admin</h2>
+      <SmartBabyCareAdminDashboard />
+      
+      <h2 className="text-2xl font-bold text-center py-6 bg-emerald-50 border-b-2 border-emerald-200">Safoua Academy Admin</h2>
+      <SafouaAcademyAdminDashboard />
+      
+      <h2 className="text-2xl font-bold text-center py-6 bg-green-50 border-b-2 border-green-200">GreenLife Admin</h2>
+      <GreenLifeAdminDashboard />
+      
+      <h2 className="text-2xl font-bold text-center py-6 bg-blue-50 border-b-2 border-blue-200">HomeServe Hub Admin</h2>
+      <HomeServeHubAdminDashboard />
+      
+      <h2 className="text-2xl font-bold text-center py-6 bg-cyan-50 border-b-2 border-cyan-200">Cleanly Admin</h2>
+      <CleanlyAdminDashboard />
+      
+      <h2 className="text-2xl font-bold text-center py-6 bg-emerald-50 border-b-2 border-emerald-200">Academy Admin</h2>
+      <AcademyAdminDashboard />
 
       <h1 className="text-4xl font-bold text-center py-10 bg-gray-900 text-white border-b-4 border-gray-700 mt-12">Connexions</h1>
       <SmartBabyCareLogin />
