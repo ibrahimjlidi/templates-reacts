@@ -90,15 +90,39 @@ function App() {
   return (
     <div className="App">
       {/* 
-        Pour afficher tous les projets à la suite, nous les incluons tous dans le composant App.
-        J'ai ajouté des titres pour les séparer visuellement.
+        Affichage de tous les projets successivement, 
+        avec toutes leurs pages (Landing, Dashboards, Login, Register) regroupées.
       */}
 
+      {/* ========================================================= */}
+      {/* 1. TOURISME MÉDICAL                                       */}
+      {/* ========================================================= */}
       <h1 className="text-4xl font-bold text-center py-8 bg-indigo-100 border-b-4 border-indigo-500">Nouveau : Tourisme Médical</h1>
       <TourismeMedicaleLanding />
 
+      <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Patient Dashboard</h2>
+      <TourismeMedicalePatientDashboard />
 
-      <h1 className="text-4xl font-bold text-center py-8 bg-pink-100 border-b-4 border-pink-500">1. SmartBabyCare</h1>
+      <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Clinic Dashboard</h2>
+      <TourismeMedicaleClinicDashboard />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Partner Dashboard</h2>
+      <TourismeMedicalePartnerDashboard />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Admin Dashboard</h2>
+      <TourismeMedicaleAdminDashboard />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Connexion</h2>
+      <TourismeMedicaleLogin />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Inscription</h2>
+      <TourismeMedicaleRegister />
+
+
+      {/* ========================================================= */}
+      {/* 2. SMARTBABYCARE                                          */}
+      {/* ========================================================= */}
+      <h1 className="text-4xl font-bold text-center py-8 bg-pink-100 border-b-4 border-pink-500 mt-12">Projet : SmartBabyCare</h1>
       <SmartBabyCareLanding />
 
       <h2 className="text-2xl font-bold text-center py-6 bg-pink-50 border-b-2 border-pink-200">SmartBabyCare - Recherche & Résultats</h2>
@@ -119,7 +143,20 @@ function App() {
       <h2 className="text-2xl font-bold text-center py-6 bg-pink-50 border-b-2 border-pink-200">SmartBabyCare - Tableau de bord Parent</h2>
       <SmartBabyCareParentDashboard />
 
-      <h1 className="text-4xl font-bold text-center py-8 bg-emerald-100 border-b-4 border-emerald-500">2. Safoua Academy</h1>
+      <h2 className="text-2xl font-bold text-center py-6 bg-pink-50 border-b-2 border-pink-200">SmartBabyCare - Admin Dashboard</h2>
+      <SmartBabyCareAdminDashboard />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-pink-50 border-b-2 border-pink-200">SmartBabyCare - Connexion</h2>
+      <SmartBabyCareLogin />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-pink-50 border-b-2 border-pink-200">SmartBabyCare - Inscription</h2>
+      <SmartBabyCareRegister />
+
+
+      {/* ========================================================= */}
+      {/* 3. SAFOUA ACADEMY                                         */}
+      {/* ========================================================= */}
+      <h1 className="text-4xl font-bold text-center py-8 bg-emerald-100 border-b-4 border-emerald-500 mt-12">Projet : Safoua Academy</h1>
       <SafouaAcademyLanding />
 
       <h2 className="text-2xl font-bold text-center py-6 bg-emerald-50 border-b-2 border-emerald-200">Safoua Academy - Catalogue Cours</h2>
@@ -140,7 +177,20 @@ function App() {
       <h2 className="text-2xl font-bold text-center py-6 bg-emerald-50 border-b-2 border-emerald-200">Safoua Academy - Espace Enseignant</h2>
       <SafouaAcademyTeacherArea />
 
-      <h1 className="text-4xl font-bold text-center py-8 bg-green-100 border-b-4 border-green-500">3. GreenLife</h1>
+      <h2 className="text-2xl font-bold text-center py-6 bg-emerald-50 border-b-2 border-emerald-200">Safoua Academy - Admin Dashboard</h2>
+      <SafouaAcademyAdminDashboard />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-emerald-50 border-b-2 border-emerald-200">Safoua Academy - Connexion</h2>
+      <SafouaAcademyLogin />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-emerald-50 border-b-2 border-emerald-200">Safoua Academy - Inscription</h2>
+      <SafouaAcademyRegister />
+
+
+      {/* ========================================================= */}
+      {/* 4. GREENLIFE                                              */}
+      {/* ========================================================= */}
+      <h1 className="text-4xl font-bold text-center py-8 bg-green-100 border-b-4 border-green-500 mt-12">Projet : GreenLife</h1>
       <GreenLifeLanding />
 
       <h2 className="text-2xl font-bold text-center py-6 bg-green-50 border-b-2 border-green-200">GreenLife - Tableau de bord Suivi</h2>
@@ -161,7 +211,20 @@ function App() {
       <h2 className="text-2xl font-bold text-center py-6 bg-green-50 border-b-2 border-green-200">GreenLife - Alertes</h2>
       <GreenLifeAlerts />
 
-      <h1 className="text-4xl font-bold text-center py-8 bg-blue-100 border-b-4 border-blue-500">4. HomeServe Hub</h1>
+      <h2 className="text-2xl font-bold text-center py-6 bg-green-50 border-b-2 border-green-200">GreenLife - Admin Dashboard</h2>
+      <GreenLifeAdminDashboard />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-green-50 border-b-2 border-green-200">GreenLife - Connexion</h2>
+      <GreenLifeLogin />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-green-50 border-b-2 border-green-200">GreenLife - Inscription</h2>
+      <GreenLifeRegister />
+
+
+      {/* ========================================================= */}
+      {/* 5. HOMESERVE HUB                                          */}
+      {/* ========================================================= */}
+      <h1 className="text-4xl font-bold text-center py-8 bg-blue-100 border-b-4 border-blue-500 mt-12">Projet : HomeServe Hub</h1>
       <HomeServeHubLanding />
 
       <h2 className="text-2xl font-bold text-center py-6 bg-blue-50 border-b-2 border-blue-200">HomeServe Hub - Créer une Demande</h2>
@@ -182,7 +245,20 @@ function App() {
       <h2 className="text-2xl font-bold text-center py-6 bg-blue-50 border-b-2 border-blue-200">HomeServe Hub - Dashboard Prestataire</h2>
       <HomeServeHubProviderDashboard />
 
-      <h1 className="text-4xl font-bold text-center py-8 bg-cyan-100 border-b-4 border-cyan-500">5. Cleanly</h1>
+      <h2 className="text-2xl font-bold text-center py-6 bg-blue-50 border-b-2 border-blue-200">HomeServe Hub - Admin Dashboard</h2>
+      <HomeServeHubAdminDashboard />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-blue-50 border-b-2 border-blue-200">HomeServe Hub - Connexion</h2>
+      <HomeServeHubLogin />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-blue-50 border-b-2 border-blue-200">HomeServe Hub - Inscription</h2>
+      <HomeServeHubRegister />
+
+
+      {/* ========================================================= */}
+      {/* 6. CLEANLY                                                */}
+      {/* ========================================================= */}
+      <h1 className="text-4xl font-bold text-center py-8 bg-cyan-100 border-b-4 border-cyan-500 mt-12">Projet : Cleanly</h1>
       <CleanlyLanding />
 
       <h2 className="text-2xl font-bold text-center py-6 bg-cyan-50 border-b-2 border-cyan-200">Cleanly - Réserver un Service</h2>
@@ -203,59 +279,31 @@ function App() {
       <h2 className="text-2xl font-bold text-center py-6 bg-cyan-50 border-b-2 border-cyan-200">Cleanly - Dashboard Agent</h2>
       <CleanlyAgentDashboard />
 
-      <h1 className="text-4xl font-bold text-center py-8 bg-emerald-100 border-b-4 border-emerald-500">6. Academy</h1>
-      <AcademyLanding />
-
-      <h1 className="text-4xl font-bold text-center py-10 bg-gray-900 text-white border-b-4 border-gray-700 mt-12">Tableaux de bord Admin</h1>
-
-      <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Patient</h2>
-      <TourismeMedicalePatientDashboard />
-
-      <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Clinique</h2>
-      <TourismeMedicaleClinicDashboard />
-
-      <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Partenaire Logistique</h2>
-      <TourismeMedicalePartnerDashboard />
-
-      <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Admin</h2>
-      <TourismeMedicaleAdminDashboard />
-
-
-      <h2 className="text-2xl font-bold text-center py-6 bg-pink-50 border-b-2 border-pink-200">SmartBabyCare Admin</h2>
-      <SmartBabyCareAdminDashboard />
-
-      <h2 className="text-2xl font-bold text-center py-6 bg-emerald-50 border-b-2 border-emerald-200">Safoua Academy Admin</h2>
-      <SafouaAcademyAdminDashboard />
-
-      <h2 className="text-2xl font-bold text-center py-6 bg-green-50 border-b-2 border-green-200">GreenLife Admin</h2>
-      <GreenLifeAdminDashboard />
-
-      <h2 className="text-2xl font-bold text-center py-6 bg-blue-50 border-b-2 border-blue-200">HomeServe Hub Admin</h2>
-      <HomeServeHubAdminDashboard />
-
-      <h2 className="text-2xl font-bold text-center py-6 bg-cyan-50 border-b-2 border-cyan-200">Cleanly Admin</h2>
+      <h2 className="text-2xl font-bold text-center py-6 bg-cyan-50 border-b-2 border-cyan-200">Cleanly - Admin Dashboard</h2>
       <CleanlyAdminDashboard />
 
-      <h2 className="text-2xl font-bold text-center py-6 bg-emerald-50 border-b-2 border-emerald-200">Academy Admin</h2>
+      <h2 className="text-2xl font-bold text-center py-6 bg-cyan-50 border-b-2 border-cyan-200">Cleanly - Connexion</h2>
+      <CleanlyLogin />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-cyan-50 border-b-2 border-cyan-200">Cleanly - Inscription</h2>
+      <CleanlyRegister />
+
+
+      {/* ========================================================= */}
+      {/* 7. ACADEMY (Legacy)                                       */}
+      {/* ========================================================= */}
+      <h1 className="text-4xl font-bold text-center py-8 bg-gray-100 border-b-4 border-gray-500 mt-12">Projet : Academy (Legacy)</h1>
+      <AcademyLanding />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-gray-50 border-b-2 border-gray-200">Academy - Admin Dashboard</h2>
       <AcademyAdminDashboard />
 
-      <h1 className="text-4xl font-bold text-center py-10 bg-gray-900 text-white border-b-4 border-gray-700 mt-12">Connexions</h1>
-      <TourismeMedicaleLogin />
-      <SmartBabyCareLogin />
-      <SafouaAcademyLogin />
-      <GreenLifeLogin />
-      <HomeServeHubLogin />
-      <CleanlyLogin />
+      <h2 className="text-2xl font-bold text-center py-6 bg-gray-50 border-b-2 border-gray-200">Academy - Connexion</h2>
       <AcademyLogin />
 
-      <h1 className="text-4xl font-bold text-center py-10 bg-gray-900 text-white border-b-4 border-gray-700 mt-12">Inscriptions</h1>
-      <TourismeMedicaleRegister />
-      <SmartBabyCareRegister />
-      <SafouaAcademyRegister />
-      <GreenLifeRegister />
-      <HomeServeHubRegister />
-      <CleanlyRegister />
+      <h2 className="text-2xl font-bold text-center py-6 bg-gray-50 border-b-2 border-gray-200">Academy - Inscription</h2>
       <AcademyRegister />
+
     </div>
   );
 }

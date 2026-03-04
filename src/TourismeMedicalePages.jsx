@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import {
   Search, Shield, Star, MapPin, Calendar, FileText, CheckCircle, User,
   Stethoscope, Plane, Activity, Bot, ArrowRight, Mail, Lock, Phone,
-  Building, BriefcaseMedical, ChevronRight, X, Menu, Upload, Hotel
+  Building, BriefcaseMedical, ChevronRight, X, Menu, Upload, Hotel,
+  BarChart, Users, Settings, AlertCircle, Check
 } from 'lucide-react';
 
 // =================================================================================================
@@ -426,11 +427,177 @@ export const TourismeMedicalePartnerDashboard = () => {
 
 export const TourismeMedicaleAdminDashboard = () => {
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center">
-      <div className="text-center">
-        <Shield className="w-20 h-20 text-slate-300 mx-auto mb-4" />
-        <h1 className="text-3xl font-bold text-slate-800 mb-2">Super Admin Dashboard</h1>
-        <p className="text-slate-500">Gestion globale des utilisateurs, cliniques et plateformes.</p>
+    <div className="min-h-screen bg-slate-50 flex">
+      {/* Sidebar */}
+      <div className="w-64 bg-slate-900 text-slate-300 p-6 hidden md:flex flex-col h-screen sticky top-0">
+        <div className="flex items-center gap-2 mb-10 text-white">
+          <Shield className="w-8 h-8 text-indigo-500" />
+          <span className="text-xl font-bold">Admin Central</span>
+        </div>
+        <nav className="flex-1 space-y-2">
+          <a href="#" className="flex items-center gap-3 px-4 py-3 bg-slate-800 text-white font-semibold rounded-xl"><BarChart className="w-5 h-5" /> Vue d'ensemble</a>
+          <a href="#" className="flex items-center gap-3 px-4 py-3 hover:text-white hover:bg-slate-800 rounded-xl font-medium"><Users className="w-5 h-5" /> Utilisateurs</a>
+          <a href="#" className="flex items-center gap-3 px-4 py-3 hover:text-white hover:bg-slate-800 rounded-xl font-medium">
+            <Building className="w-5 h-5" /> Cliniques
+            <span className="ml-auto bg-amber-500 text-white text-xs py-0.5 px-2 rounded-full font-bold">3</span>
+          </a>
+          <a href="#" className="flex items-center gap-3 px-4 py-3 hover:text-white hover:bg-slate-800 rounded-xl font-medium"><Hotel className="w-5 h-5" /> Partenaires</a>
+          <a href="#" className="flex items-center gap-3 px-4 py-3 hover:text-white hover:bg-slate-800 rounded-xl font-medium"><Settings className="w-5 h-5" /> Paramètres</a>
+        </nav>
+      </div>
+
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col min-h-screen overflow-y-auto">
+        <header className="bg-white border-b border-slate-200 px-8 py-4 flex justify-between items-center sticky top-0 z-10">
+          <h1 className="text-2xl font-bold text-slate-800">Vue d'ensemble Système</h1>
+          <div className="flex items-center gap-4">
+            <button className="relative p-2 text-slate-400 hover:text-slate-600">
+              <AlertCircle className="w-6 h-6" />
+              <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
+            </button>
+            <div className="h-8 w-px bg-slate-200"></div>
+            <div className="flex items-center gap-3">
+              <div className="text-right">
+                <p className="text-sm font-bold text-slate-800">Admin Principal</p>
+              </div>
+              <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold border-2 border-slate-200">
+                AD
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div className="p-8">
+          {/* KPI Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+              <div>
+                <p className="text-slate-500 font-medium mb-1">Total Patients</p>
+                <p className="text-3xl font-bold text-slate-800">1,284</p>
+                <p className="text-sm text-emerald-600 font-medium mt-1">+12% ce mois</p>
+              </div>
+              <div className="bg-blue-50 p-4 rounded-xl"><Users className="w-6 h-6 text-blue-600" /></div>
+            </div>
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+              <div>
+                <p className="text-slate-500 font-medium mb-1">Nouvelles Cliniques</p>
+                <p className="text-3xl font-bold text-slate-800">3</p>
+                <p className="text-sm text-amber-600 font-medium mt-1">À valider</p>
+              </div>
+              <div className="bg-amber-50 p-4 rounded-xl"><Building className="w-6 h-6 text-amber-600" /></div>
+            </div>
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+              <div>
+                <p className="text-slate-500 font-medium mb-1">Réservations Actives</p>
+                <p className="text-3xl font-bold text-slate-800">86</p>
+                <p className="text-sm text-slate-400 font-medium mt-1">En cours</p>
+              </div>
+              <div className="bg-emerald-50 p-4 rounded-xl"><Plane className="w-6 h-6 text-emerald-600" /></div>
+            </div>
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+              <div>
+                <p className="text-slate-500 font-medium mb-1">Revenus Plateforme</p>
+                <p className="text-3xl font-bold text-slate-800">42K €</p>
+                <p className="text-sm text-emerald-600 font-medium mt-1">+8% ce mois</p>
+              </div>
+              <div className="bg-indigo-50 p-4 rounded-xl"><Activity className="w-6 h-6 text-indigo-600" /></div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Validations en attente (2 cols) */}
+            <div className="lg:col-span-2 bg-white border border-slate-200 rounded-2xl shadow-sm">
+              <div className="px-6 py-5 border-b border-slate-200 flex justify-between items-center">
+                <h2 className="text-lg font-bold text-slate-800">Cliniques en attente de validation</h2>
+                <button className="text-sm text-indigo-600 font-semibold hover:text-indigo-700">Voir tout</button>
+              </div>
+              <div className="p-6">
+                <table className="w-full text-left">
+                  <thead>
+                    <tr className="text-slate-500 text-sm border-b border-slate-100">
+                      <th className="pb-3 font-semibold">Nom de la Clinique</th>
+                      <th className="pb-3 font-semibold">Pays</th>
+                      <th className="pb-3 font-semibold">Certification</th>
+                      <th className="pb-3 font-semibold text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <td className="py-4">
+                        <p className="font-bold text-slate-800">Istanbul Hair Clinic</p>
+                        <p className="text-xs text-slate-500">Demande: Il y a 2h</p>
+                      </td>
+                      <td className="py-4 text-slate-600">Turquie</td>
+                      <td className="py-4">
+                        <span className="bg-blue-50 text-blue-700 px-2 py-1 rounded text-xs font-bold border border-blue-100">JCI</span>
+                      </td>
+                      <td className="py-4 text-right">
+                        <div className="flex justify-end gap-2">
+                          <button className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition"><X className="w-5 h-5" /></button>
+                          <button className="p-2 text-emerald-600 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition"><Check className="w-5 h-5" /></button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="py-4">
+                        <p className="font-bold text-slate-800">Budapest Smiles</p>
+                        <p className="text-xs text-slate-500">Demande: Hier</p>
+                      </td>
+                      <td className="py-4 text-slate-600">Hongrie</td>
+                      <td className="py-4">
+                        <span className="bg-blue-50 text-blue-700 px-2 py-1 rounded text-xs font-bold border border-blue-100">ISO 9001</span>
+                      </td>
+                      <td className="py-4 text-right">
+                        <div className="flex justify-end gap-2">
+                          <button className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition"><X className="w-5 h-5" /></button>
+                          <button className="p-2 text-emerald-600 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition"><Check className="w-5 h-5" /></button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Activités Récentes (1 col) */}
+            <div className="bg-white border border-slate-200 rounded-2xl shadow-sm">
+              <div className="px-6 py-5 border-b border-slate-200">
+                <h2 className="text-lg font-bold text-slate-800">Activité Récente</h2>
+              </div>
+              <div className="p-6 space-y-6">
+                <div className="flex gap-4">
+                  <div className="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                    <User className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-slate-800"><span className="font-bold">Nouveau Patient</span> inscrit (France).</p>
+                    <p className="text-xs text-slate-500 mt-1">Il y a 10 min</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4">
+                  <div className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                    <CheckCircle className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-slate-800"><span className="font-bold">Réservation Payée</span> - Pack Dentaire.</p>
+                    <p className="text-xs text-slate-500 mt-1">Il y a 45 min</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4">
+                  <div className="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                    <Bot className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-slate-800"><span className="font-bold">IA</span> a traduit 12 documents pour #PAT-8921.</p>
+                    <p className="text-xs text-slate-500 mt-1">Il y a 2h</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -477,8 +644,8 @@ export const TourismeMedicaleLogin = () => {
             </div>
 
             <button type="button" className={`w-full text-white font-bold py-3 rounded-xl shadow-md transition mt-6 ${role === 'PATIENT' ? 'bg-blue-600 hover:bg-blue-700 shadow-blue-600/30' :
-                role === 'CLINIC' ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/30' :
-                  'bg-amber-500 hover:bg-amber-600 shadow-amber-500/30'
+              role === 'CLINIC' ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/30' :
+                'bg-amber-500 hover:bg-amber-600 shadow-amber-500/30'
               }`}>
               Se connecter
             </button>
