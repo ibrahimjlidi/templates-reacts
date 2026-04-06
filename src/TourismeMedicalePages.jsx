@@ -166,20 +166,57 @@ export const TourismeMedicaleLanding = () => {
 // =================================================================================================
 
 export const TourismeMedicalePatientDashboard = () => {
+  const [activeTab, setActiveTab] = React.useState('dashboard');
+  const [medicalDocs, setMedicalDocs] = React.useState([
+    { id: 1, name: 'Bilan Cardiologique', date: '15 Oct 2024', size: '2.4 MB', status: 'Validé' },
+    { id: 2, name: 'Analyse Sanguin', date: '10 Oct 2024', size: '1.8 MB', status: 'En attente' },
+    { id: 3, name: 'Radiographie', date: '05 Oct 2024', size: '5.2 MB', status: 'Validé' },
+  ]);
+  
+  const [appointments, setAppointments] = React.useState([
+    { id: 1, clinic: 'Clinique Internationale', date: '12 Mai 2024', time: '14:30', doctor: 'Dr. Ali Mansour', type: 'Consultation Pré-Opératoire', status: 'Confirmé' },
+    { id: 2, clinic: 'Istanbul Medical Center', date: '15 Mai 2024', time: '10:00', doctor: 'Dr. Yusuf Kaya', type: 'Intervention Chirurgicale', status: 'Programmé' },
+  ]);
+
   return (
     <div className="min-h-screen bg-slate-50 flex">
       {/* Sidebar */}
-      <div className="w-64 bg-white border-r border-slate-200 p-6 hidden md:flex flex-col h-screen sticky top-0">
+      <div className="w-64 bg-white border-r border-slate-200 p-6 hidden md:flex flex-col h-screen sticky top-0 overflow-y-auto">
         <div className="flex items-center gap-2 mb-10">
           <BriefcaseMedical className="w-8 h-8 text-blue-600" />
           <span className="text-xl font-bold text-slate-800">MediTravel</span>
         </div>
         <nav className="flex-1 space-y-2">
-          <a href="#" className="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-700 font-semibold rounded-xl"><Activity className="w-5 h-5" /> Tableau de bord</a>
-          <a href="#" className="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl font-medium"><FolderOpen className="w-5 h-5" /> Mon Dossier Médical</a>
-          <a href="#" className="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl font-medium"><FileText className="w-5 h-5" /> Mes Devis <span className="ml-auto bg-blue-100 text-blue-600 text-xs py-0.5 px-2 rounded-full font-bold">2</span></a>
-          <a href="#" className="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl font-medium"><Calendar className="w-5 h-5" /> Mes Réservations</a>
-          <a href="#" className="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl font-medium"><Bot className="w-5 h-5" /> Assistant IA</a>
+          <button 
+            onClick={() => setActiveTab('dashboard')}
+            className={`w-full flex items-center gap-3 px-4 py-3 font-semibold rounded-xl transition ${activeTab === 'dashboard' ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50'}`}>
+            <Activity className="w-5 h-5" /> Tableau de bord
+          </button>
+          <button 
+            onClick={() => setActiveTab('documents')}
+            className={`w-full flex items-center gap-3 px-4 py-3 font-medium rounded-xl transition ${activeTab === 'documents' ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50'}`}>
+            <FolderOpen className="w-5 h-5" /> Mon Dossier Médical
+          </button>
+          <button 
+            onClick={() => setActiveTab('appointments')}
+            className={`w-full flex items-center gap-3 px-4 py-3 font-medium rounded-xl transition ${activeTab === 'appointments' ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50'}`}>
+            <Calendar className="w-5 h-5" /> Mes Rendez-vous <span className="ml-auto bg-blue-100 text-blue-600 text-xs py-0.5 px-2 rounded-full font-bold">{appointments.length}</span>
+          </button>
+          <button 
+            onClick={() => setActiveTab('quotes')}
+            className={`w-full flex items-center gap-3 px-4 py-3 font-medium rounded-xl transition ${activeTab === 'quotes' ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50'}`}>
+            <FileText className="w-5 h-5" /> Mes Devis <span className="ml-auto bg-blue-100 text-blue-600 text-xs py-0.5 px-2 rounded-full font-bold">2</span>
+          </button>
+          <button 
+            onClick={() => setActiveTab('history')}
+            className={`w-full flex items-center gap-3 px-4 py-3 font-medium rounded-xl transition ${activeTab === 'history' ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50'}`}>
+            <Search className="w-5 h-5" /> Historique Médical
+          </button>
+          <button 
+            onClick={() => setActiveTab('chat')}
+            className={`w-full flex items-center gap-3 px-4 py-3 font-medium rounded-xl transition ${activeTab === 'chat' ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50'}`}>
+            <Bot className="w-5 h-5" /> Assistant IA
+          </button>
         </nav>
       </div>
 
@@ -199,111 +236,348 @@ export const TourismeMedicalePatientDashboard = () => {
         </header>
 
         <div className="p-8">
-          {/* Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
-              <div>
-                <p className="text-slate-500 font-medium mb-1">Status du Dossier (DMS)</p>
-                <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 bg-green-500 rounded-full"></div>
-                  <p className="text-xl font-bold text-slate-800">Complet & Sécurisé</p>
+          {/* Dashboard Tab */}
+          {activeTab === 'dashboard' && (
+            <>
+              {/* Stats */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                  <div>
+                    <p className="text-slate-500 font-medium mb-1">Status du Dossier (DMS)</p>
+                    <div className="flex items-center gap-2">
+                      <div className="w-2.5 h-2.5 bg-green-500 rounded-full"></div>
+                      <p className="text-xl font-bold text-slate-800">Complet & Sécurisé</p>
+                    </div>
+                  </div>
+                  <div className="bg-slate-50 p-3 rounded-xl"><Shield className="w-6 h-6 text-slate-400" /></div>
+                </div>
+                <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                  <div>
+                    <p className="text-slate-500 font-medium mb-1">Devis en attente</p>
+                    <p className="text-3xl font-bold text-slate-800">2</p>
+                  </div>
+                  <div className="bg-blue-50 p-3 rounded-xl"><FileText className="w-6 h-6 text-blue-600" /></div>
+                </div>
+                <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                  <div>
+                    <p className="text-slate-500 font-medium mb-1">Rendez-vous programmés</p>
+                    <p className="text-3xl font-bold text-slate-800">{appointments.length}</p>
+                  </div>
+                  <div className="bg-emerald-50 p-3 rounded-xl"><Calendar className="w-6 h-6 text-emerald-600" /></div>
                 </div>
               </div>
-              <div className="bg-slate-50 p-3 rounded-xl"><Shield className="w-6 h-6 text-slate-400" /></div>
-            </div>
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
-              <div>
-                <p className="text-slate-500 font-medium mb-1">Devis en attente</p>
-                <p className="text-3xl font-bold text-slate-800">2</p>
-              </div>
-              <div className="bg-blue-50 p-3 rounded-xl"><FileText className="w-6 h-6 text-blue-600" /></div>
-            </div>
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
-              <div>
-                <p className="text-slate-500 font-medium mb-1">Réservations actives</p>
-                <p className="text-3xl font-bold text-slate-800">1</p>
-              </div>
-              <div className="bg-emerald-50 p-3 rounded-xl"><Plane className="w-6 h-6 text-emerald-600" /></div>
-            </div>
-          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Recent Quotes */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* Recent Quotes */}
+                <div className="bg-white border border-slate-200 rounded-2xl shadow-sm">
+                  <div className="px-6 py-5 border-b border-slate-200">
+                    <h2 className="text-lg font-bold text-slate-800">Devis Récents</h2>
+                  </div>
+                  <div className="p-6 space-y-4">
+                    <div className="border border-slate-200 p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+                      <div>
+                        <h3 className="font-bold text-slate-800 mb-1">Clinique Internationale (Tunisie)</h3>
+                        <p className="text-sm text-slate-600 mb-2">Chirurgie Esthétique</p>
+                        <div className="flex items-center gap-3 text-xs font-medium">
+                          <span className="bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full">Approuvé</span>
+                          <span className="text-slate-500">Devis: ~ 3,200 €</span>
+                        </div>
+                      </div>
+                      <button className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 transition">Voir les détails</button>
+                    </div>
+
+                    <div className="border border-slate-200 p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+                      <div>
+                        <h3 className="font-bold text-slate-800 mb-1">Istanbul Medical Center (Turquie)</h3>
+                        <p className="text-sm text-slate-600 mb-2">Chirurgie Esthétique</p>
+                        <div className="flex items-center gap-3 text-xs font-medium">
+                          <span className="bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full">En analyse médicale</span>
+                        </div>
+                      </div>
+                      <button className="bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 transition">Consulter le statut</button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Active Booking */}
+                <div className="bg-gradient-to-br from-indigo-900 to-blue-900 text-white border border-indigo-800 rounded-2xl shadow-lg relative overflow-hidden">
+                  <div className="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+                  <div className="px-6 py-5 border-b border-indigo-800/50">
+                    <h2 className="text-lg font-bold">Votre Pack Réservé</h2>
+                  </div>
+                  <div className="p-6">
+                    <div className="flex items-center gap-4 mb-6">
+                      <div className="p-3 bg-white/10 rounded-xl"><Calendar className="w-8 h-8 text-blue-200" /></div>
+                      <div>
+                        <p className="text-blue-200 text-sm">Départ prévu le</p>
+                        <p className="text-2xl font-bold">12 Mai 2024</p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4 mb-8">
+                      <div className="flex items-start gap-3">
+                        <Stethoscope className="w-5 h-5 text-indigo-300 shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-semibold">Soins Médicaux</p>
+                          <p className="text-sm text-indigo-200">Clinique Internationale, Tunisie</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <Hotel className="w-5 h-5 text-indigo-300 shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-semibold">Hébergement (5 Nuits)</p>
+                          <p className="text-sm text-indigo-200">The Pearl Resort 5*</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <Plane className="w-5 h-5 text-indigo-300 shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-semibold">Transferts VIP</p>
+                          <p className="text-sm text-indigo-200">Aéroport ↔ Hôtel ↔ Clinique</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <button className="w-full bg-white text-indigo-900 font-bold py-3 rounded-xl hover:bg-indigo-50 transition shadow-sm">
+                      Gérer mon voyage
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
+
+          {/* Medical Documents Tab */}
+          {activeTab === 'documents' && (
             <div className="bg-white border border-slate-200 rounded-2xl shadow-sm">
-              <div className="px-6 py-5 border-b border-slate-200">
-                <h2 className="text-lg font-bold text-slate-800">Devis Récents</h2>
-              </div>
-              <div className="p-6 space-y-4">
-                <div className="border border-slate-200 p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
-                  <div>
-                    <h3 className="font-bold text-slate-800 mb-1">Clinique Internationale (Tunisie)</h3>
-                    <p className="text-sm text-slate-600 mb-2">Chirurgie Esthétique</p>
-                    <div className="flex items-center gap-3 text-xs font-medium">
-                      <span className="bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full">Approuvé</span>
-                      <span className="text-slate-500">Devis: ~ 3,200 €</span>
-                    </div>
-                  </div>
-                  <button className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 transition">Voir les détails</button>
-                </div>
-
-                <div className="border border-slate-200 p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
-                  <div>
-                    <h3 className="font-bold text-slate-800 mb-1">Istanbul Medical Center (Turquie)</h3>
-                    <p className="text-sm text-slate-600 mb-2">Chirurgie Esthétique</p>
-                    <div className="flex items-center gap-3 text-xs font-medium">
-                      <span className="bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full">En analyse médicale</span>
-                    </div>
-                  </div>
-                  <button className="bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 transition">Consulter le statut</button>
-                </div>
-              </div>
-            </div>
-
-            {/* Active Booking */}
-            <div className="bg-gradient-to-br from-indigo-900 to-blue-900 text-white border border-indigo-800 rounded-2xl shadow-lg relative overflow-hidden">
-              <div className="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
-              <div className="px-6 py-5 border-b border-indigo-800/50">
-                <h2 className="text-lg font-bold">Votre Pack Réservé</h2>
-              </div>
-              <div className="p-6">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="p-3 bg-white/10 rounded-xl"><Calendar className="w-8 h-8 text-blue-200" /></div>
-                  <div>
-                    <p className="text-blue-200 text-sm">Départ prévu le</p>
-                    <p className="text-2xl font-bold">12 Mai 2024</p>
-                  </div>
-                </div>
-
-                <div className="space-y-4 mb-8">
-                  <div className="flex items-start gap-3">
-                    <Stethoscope className="w-5 h-5 text-indigo-300 shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold">Soins Médicaux</p>
-                      <p className="text-sm text-indigo-200">Clinique Internationale, Tunisie</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Hotel className="w-5 h-5 text-indigo-300 shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold">Hébergement (5 Nuits)</p>
-                      <p className="text-sm text-indigo-200">The Pearl Resort 5*</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Plane className="w-5 h-5 text-indigo-300 shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold">Transferts VIP</p>
-                      <p className="text-sm text-indigo-200">Aéroport ↔ Hôtel ↔ Clinique</p>
-                    </div>
-                  </div>
-                </div>
-
-                <button className="w-full bg-white text-indigo-900 font-bold py-3 rounded-xl hover:bg-indigo-50 transition shadow-sm">
-                  Gérer mon voyage
+              <div className="px-6 py-5 border-b border-slate-200 flex justify-between items-center">
+                <h2 className="text-lg font-bold text-slate-800">Mon Dossier Médical Sécurisé</h2>
+                <button className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 flex items-center gap-2">
+                  <Upload className="w-4 h-4" /> Ajouter Document
                 </button>
               </div>
+              <div className="p-6 space-y-4">
+                {medicalDocs.map(doc => (
+                  <div key={doc.id} className="border border-slate-200 p-4 rounded-xl flex items-center justify-between hover:bg-slate-50 transition">
+                    <div className="flex items-center gap-4 flex-1">
+                      <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <FileText className="w-6 h-6 text-blue-600" />
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-slate-800">{doc.name}</h3>
+                        <div className="flex gap-4 mt-1 text-xs text-slate-500">
+                          <span>{doc.date}</span>
+                          <span>{doc.size}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className={`px-3 py-1 rounded-full text-xs font-semibold ${doc.status === 'Validé' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
+                        {doc.status}
+                      </span>
+                      <button className="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg hover:bg-slate-200 transition">
+                        Télécharger
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
+
+          {/* Appointments Tab */}
+          {activeTab === 'appointments' && (
+            <div className="bg-white border border-slate-200 rounded-2xl shadow-sm">
+              <div className="px-6 py-5 border-b border-slate-200 flex justify-between items-center">
+                <h2 className="text-lg font-bold text-slate-800">Mes Rendez-vous</h2>
+                <button className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 flex items-center gap-2">
+                  <Calendar className="w-4 h-4" /> Programmer RDV
+                </button>
+              </div>
+              <div className="p-6 space-y-4">
+                {appointments.map(apt => (
+                  <div key={apt.id} className="border border-slate-200 p-4 rounded-xl hover:shadow-md transition">
+                    <div className="flex items-start justify-between mb-3">
+                      <div>
+                        <h3 className="font-bold text-slate-800">{apt.type}</h3>
+                        <p className="text-sm text-slate-600">{apt.clinic}</p>
+                      </div>
+                      <span className={`px-3 py-1 rounded-full text-xs font-semibold ${apt.status === 'Confirmé' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}`}>
+                        {apt.status}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-4 text-sm">
+                      <div>
+                        <p className="text-slate-500 text-xs">Date</p>
+                        <p className="font-semibold text-slate-800">{apt.date}</p>
+                      </div>
+                      <div>
+                        <p className="text-slate-500 text-xs">Heure</p>
+                        <p className="font-semibold text-slate-800">{apt.time}</p>
+                      </div>
+                      <div>
+                        <p className="text-slate-500 text-xs">Médecin</p>
+                        <p className="font-semibold text-slate-800">{apt.doctor}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Quotes Tab */}
+          {activeTab === 'quotes' && (
+            <div className="bg-white border border-slate-200 rounded-2xl shadow-sm">
+              <div className="px-6 py-5 border-b border-slate-200">
+                <h2 className="text-lg font-bold text-slate-800">Mes Devis Détails</h2>
+              </div>
+              <div className="p-6 space-y-4">
+                <div className="border-2 border-emerald-200 bg-emerald-50 p-6 rounded-xl">
+                  <div className="flex justify-between items-start mb-4">
+                    <div>
+                      <h3 className="text-lg font-bold text-slate-800">Chirurgie Esthétique - Tunisie</h3>
+                      <p className="text-sm text-slate-600">Clinique Internationale</p>
+                    </div>
+                    <span className="bg-emerald-200 text-emerald-800 px-3 py-1 rounded-full text-sm font-bold">Accepté</span>
+                  </div>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div>
+                      <p className="text-slate-600 text-xs">Consultation</p>
+                      <p className="font-bold text-slate-800">200 €</p>
+                    </div>
+                    <div>
+                      <p className="text-slate-600 text-xs">Intervention</p>
+                      <p className="font-bold text-slate-800">2,500 €</p>
+                    </div>
+                    <div>
+                      <p className="text-slate-600 text-xs">Suivi Post-Op</p>
+                      <p className="font-bold text-slate-800">300 €</p>
+                    </div>
+                    <div>
+                      <p className="text-slate-600 text-xs font-semibold">Total</p>
+                      <p className="font-bold text-emerald-700 text-lg">3,000 €</p>
+                    </div>
+                  </div>
+                  <button className="w-full bg-emerald-600 text-white py-2 rounded-lg font-semibold hover:bg-emerald-700 transition">Accepter ce devis</button>
+                </div>
+
+                <div className="border-2 border-slate-200 p-6 rounded-xl">
+                  <div className="flex justify-between items-start mb-4">
+                    <div>
+                      <h3 className="text-lg font-bold text-slate-800">Implant Capillaire - Turquie</h3>
+                      <p className="text-sm text-slate-600">Istanbul Medical Center</p>
+                    </div>
+                    <span className="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-sm font-bold">En étude</span>
+                  </div>
+                  <p className="text-slate-600 text-sm">Devis en cours d'analyse médicale, réponse attendue dans 48h.</p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Medical History Tab */}
+          {activeTab === 'history' && (
+            <div className="bg-white border border-slate-200 rounded-2xl shadow-sm">
+              <div className="px-6 py-5 border-b border-slate-200">
+                <h2 className="text-lg font-bold text-slate-800">Historique Médical</h2>
+              </div>
+              <div className="p-6">
+                <div className="space-y-6">
+                  <div className="border-l-4 border-blue-600 pl-4 pb-6">
+                    <div className="flex items-start justify-between">
+                      <div>
+                        <h3 className="font-bold text-slate-800">Chirurgie Réussie</h3>
+                        <p className="text-sm text-slate-600 mt-1">Clinique Internationale - Tunisie</p>
+                        <div className="flex gap-2 mt-2 text-xs text-slate-500">
+                          <span>12 Mai 2024</span>
+                          <span>•</span>
+                          <span>Chirurgie Esthétique</span>
+                        </div>
+                      </div>
+                      <span className="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold">Succès</span>
+                    </div>
+                  </div>
+
+                  <div className="border-l-4 border-amber-500 pl-4 pb-6">
+                    <div className="flex items-start justify-between">
+                      <div>
+                        <h3 className="font-bold text-slate-800">Consul
+
+tation Pré-Opératoire</h3>
+                        <p className="text-sm text-slate-600 mt-1">Clinique Internationale - Tunisie</p>
+                        <div className="flex gap-2 mt-2 text-xs text-slate-500">
+                          <span>10 Mai 2024</span>
+                          <span>•</span>
+                          <span>Consultation avec Dr. Ali Mansour</span>
+                        </div>
+                      </div>
+                      <span className="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold">Terminé</span>
+                    </div>
+                  </div>
+
+                  <div className="border-l-4 border-slate-400 pl-4 pb-6">
+                    <div className="flex items-start justify-between">
+                      <div>
+                        <h3 className="font-bold text-slate-800">Bilan Médical Complet</h3>
+                        <p className="text-sm text-slate-600 mt-1">Analyses et Imageries Médicales</p>
+                        <div className="flex gap-2 mt-2 text-xs text-slate-500">
+                          <span>05 Oct 2024</span>
+                          <span>•</span>
+                          <span>Bilan d'admissibilité</span>
+                        </div>
+                      </div>
+                      <span className="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold">Validé</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* AI Chat Assistant Tab */}
+          {activeTab === 'chat' && (
+            <div className="bg-white border border-slate-200 rounded-2xl shadow-sm h-96 flex flex-col">
+              <div className="px-6 py-5 border-b border-slate-200 flex items-center gap-2">
+                <Bot className="w-5 h-5 text-indigo-600" />
+                <h2 className="text-lg font-bold text-slate-800">Assistant IA MediTravel</h2>
+              </div>
+              <div className="flex-1 p-6 overflow-y-auto space-y-4">
+                <div className="flex gap-3">
+                  <div className="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                    <Bot className="w-5 h-5" />
+                  </div>
+                  <div className="bg-slate-100 text-slate-800 rounded-2xl rounded-tl-sm px-4 py-3 max-w-xs">
+                    Bonjour! Je suis Meditor, votre assistant IA. Je peux vous aider pour :
+                    <ul className="mt-2 space-y-1 text-sm">
+                      <li>• Traduire vos documents médicaux</li>
+                      <li>• Expliquer vos analyses</li>
+                      <li>• Planifier votre voyage</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="flex gap-3 justify-end">
+                  <div className="bg-blue-600 text-white rounded-2xl rounded-tr-sm px-4 py-3 max-w-xs">
+                    Pouvez-vous m'expliquer les résultats de ma radiographie?
+                  </div>
+                </div>
+
+                <div className="flex gap-3">
+                  <div className="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                    <Bot className="w-5 h-5" />
+                  </div>
+                  <div className="bg-slate-100 text-slate-800 rounded-2xl rounded-tl-sm px-4 py-3 max-w-sm">
+                    Bien sûr! Votre radiographie montre une zone saine. Aucune anomalie détectée. Je recommande une consultation de suivi dans 6 mois.
+                  </div>
+                </div>
+              </div>
+              <div className="px-6 py-4 border-t border-slate-200 flex gap-2">
+                <input type="text" placeholder="Posez votre question..." className="flex-1 border border-slate-200 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                <button className="bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition">Envoyer</button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

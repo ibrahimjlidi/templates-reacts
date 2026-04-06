@@ -22,6 +22,17 @@ import {
   TourismeMedicaleRegister
 } from './TourismeMedicalePages';
 import {
+  PatientMedicalDocuments,
+  PatientAppointments,
+  PatientPrescriptionsResults,
+  PatientTravelPlanning
+} from './TourismeMedicalePatientPages';
+import {
+  PatientSettings,
+  PatientMessages,
+  PatientPaymentHistory
+} from './TourismeMedicalePatientPages2';
+import {
   SmartBabyCareLogin,
   SafouaAcademyLogin,
   GreenLifeLogin,
@@ -117,6 +128,27 @@ function App() {
 
       <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Inscription</h2>
       <TourismeMedicaleRegister />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Dossier Médical Sécurisé</h2>
+      <PatientMedicalDocuments />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Mes Rendez-vous</h2>
+      <PatientAppointments />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Prescriptions & Résultats</h2>
+      <PatientPrescriptionsResults />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Planification du Voyage</h2>
+      <PatientTravelPlanning />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Paramètres & Profil</h2>
+      <PatientSettings />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Messages & Consultation</h2>
+      <PatientMessages />
+
+      <h2 className="text-2xl font-bold text-center py-6 bg-indigo-50 border-b-2 border-indigo-200">Tourisme Médical - Historique des Paiements</h2>
+      <PatientPaymentHistory />
 
 
       {/* ========================================================= */}
